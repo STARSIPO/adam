@@ -1,0 +1,26 @@
+{
+  "name": "Adam — криптообменник (demo)",
+  "short_name": "Adam",
+  "description": "Portfolio demo мобильного приложения криптообменника: обмен, курсы, заявки. Без реальных транзакций.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05070d",
+  "theme_color": "#05070d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
