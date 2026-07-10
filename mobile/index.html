@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Adam — мобильное приложение обменника (demo)</title>
   <meta name="description" content="Adam Mobile — portfolio demo мобильного приложения криптообменника: обмен, курсы, заявки и профиль. Без реальных транзакций.">
-  <meta name="theme-color" content="#05070d">
+  <meta name="theme-color" content="#070605">
 
   <!-- PWA: манифест и иконки -->
   <link rel="manifest" href="manifest.webmanifest">
@@ -16,34 +16,34 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     /* ============================================================
        ДИЗАЙН-ТОКЕНЫ — общие с веб-версией Adam
        ============================================================ */
     :root {
-      --bg:       #05070d;
-      --bg-2:     #0a0e17;
-      --glass:    rgba(255, 255, 255, .05);
-      --glass-2:  rgba(255, 255, 255, .08);
-      --stroke:   rgba(255, 255, 255, .09);
-      --stroke-2: rgba(255, 255, 255, .16);
+      --bg:       #070605;
+      --bg-2:     #0d0b09;
+      --glass:    rgba(236, 229, 216, .05);
+      --glass-2:  rgba(236, 229, 216, .08);
+      --stroke:   rgba(236, 229, 216, .09);
+      --stroke-2: rgba(236, 229, 216, .16);
 
-      --blue:     #4f7dff;
-      --violet:   #8b5cf6;
-      --green:    #34d399;
+      --blue:     #e04a3f;
+      --violet:   #c5352b;
+      --green:    #9aa48b;
       --red:      #f4707f;
-      --grad:     linear-gradient(120deg, #4f7dff, #8b5cf6);
+      --grad:     linear-gradient(120deg, #e04a3f, #c5352b);
 
-      --text:     #eef1f8;
-      --muted:    #9aa3b8;
-      --faint:    #6b7590;
+      --text:     #ece5d8;
+      --muted:    #a89e8d;
+      --faint:    #7a7264;
 
       --r:        16px;
       --r-sm:     12px;
       --ease:     cubic-bezier(.22, .8, .3, 1);
-      --font-h:   "Space Grotesk", "Inter", system-ui, sans-serif;
+      --font-h:   "Syne", "Inter", system-ui, sans-serif;
       --font-b:   "Inter", system-ui, -apple-system, sans-serif;
 
       --tabbar-h: 68px;
@@ -88,17 +88,33 @@
       height: 100dvh;
       max-width: 480px;
       background:
-        radial-gradient(600px 400px at 80% -10%, rgba(139,92,246,.14), transparent 60%),
-        radial-gradient(600px 420px at 0% 0%, rgba(79,125,255,.12), transparent 60%),
+        radial-gradient(600px 400px at 80% -10%, rgba(217,201,163,.14), transparent 60%),
+        radial-gradient(600px 420px at 0% 0%, rgba(197,53,43,.12), transparent 60%),
         var(--bg);
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
+    /* Плёночное зерно поверх приложения — в тон cinematic-стилю SFX */
+    .app::after {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      z-index: 120;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+      opacity: .05;
+      animation: grain 9s steps(10) infinite;
+    }
+    @keyframes grain {
+      0%,100% { transform: translate(0,0); } 10% { transform: translate(-4%,-6%); }
+      30% { transform: translate(4%,3%); } 50% { transform: translate(-3%,5%); }
+      70% { transform: translate(5%,-4%); } 90% { transform: translate(-5%,2%); }
+    }
     @media (min-width: 768px) {
       body {
         background:
-          radial-gradient(800px 500px at 70% 0%, rgba(79,125,255,.08), transparent 60%),
+          radial-gradient(800px 500px at 70% 0%, rgba(197,53,43,.08), transparent 60%),
           #04050a;
       }
       .stage { padding: 34px 20px; }
@@ -107,7 +123,7 @@
         height: min(830px, calc(100dvh - 68px));
         border-radius: 44px;
         border: 1px solid var(--stroke-2);
-        box-shadow: 0 40px 100px rgba(0,0,0,.6), 0 0 90px rgba(79,125,255,.12);
+        box-shadow: 0 40px 100px rgba(0,0,0,.6), 0 0 90px rgba(197,53,43,.12);
       }
       /* «Чёлка» в рамке на десктопе */
       .app::before {
@@ -140,16 +156,16 @@
       background: var(--grad);
       display: grid; place-items: center;
       color: #fff;
-      box-shadow: 0 6px 16px rgba(79,125,255,.4);
+      box-shadow: 0 6px 16px rgba(197,53,43,.4);
     }
     .brand span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .demo-pill {
       font-size: 11px; font-weight: 700;
       letter-spacing: .1em;
       text-transform: uppercase;
-      color: #b79df8;
-      background: rgba(139,92,246,.12);
-      border: 1px solid rgba(139,92,246,.35);
+      color: #d9c9a3;
+      background: rgba(217,201,163,.12);
+      border: 1px solid rgba(217,201,163,.35);
       padding: 5px 11px;
       border-radius: 999px;
     }
@@ -177,7 +193,7 @@
       left: 0; right: 0; bottom: 0;
       z-index: 50;
       display: flex;
-      background: rgba(7, 10, 17, .88);
+      background: rgba(10, 8, 6, .88);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--stroke);
@@ -212,7 +228,7 @@
 
     /* ==================== ЭКРАН «ОБМЕН» ==================== */
     .xfield {
-      background: rgba(255,255,255,.04);
+      background: rgba(236,229,216,.04);
       border: 1.5px solid var(--stroke);
       border-radius: 18px;
       padding: 14px 16px;
@@ -247,7 +263,7 @@
       min-height: 44px;
       transition: background .2s, border-color .2s;
     }
-    .coin-chip:active { background: rgba(255,255,255,.12); }
+    .coin-chip:active { background: rgba(236,229,216,.12); }
     .coin-ic {
       width: 26px; height: 26px;
       border-radius: 50%;
@@ -269,7 +285,7 @@
       color: var(--blue);
       transition: transform .3s var(--ease), border-color .2s, box-shadow .25s;
     }
-    .xswap:active { transform: rotate(180deg) scale(.95); border-color: var(--blue); box-shadow: 0 8px 26px rgba(79,125,255,.35); }
+    .xswap:active { transform: rotate(180deg) scale(.95); border-color: var(--blue); box-shadow: 0 8px 26px rgba(197,53,43,.35); }
 
     .xerr { display: none; color: var(--red); font-size: 12.5px; font-weight: 500; margin-top: 10px; }
     .xerr.shown { display: block; animation: shake .35s var(--ease); }
@@ -311,7 +327,7 @@
       user-select: none;
     }
     .btn:active { transform: scale(.97); }
-    .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 10px 30px rgba(79,125,255,.35); }
+    .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 10px 30px rgba(197,53,43,.35); }
     .btn-ghost { background: var(--glass); border: 1px solid var(--stroke); color: var(--text); }
 
     /* ==================== ЭКРАН «КУРСЫ» ==================== */
@@ -377,7 +393,7 @@
     }
     .order-card.new { animation: cardIn .5s var(--ease); }
     @keyframes cardIn {
-      from { opacity: 0; transform: translateY(-8px); background: rgba(79,125,255,.12); }
+      from { opacity: 0; transform: translateY(-8px); background: rgba(197,53,43,.12); }
       to   { opacity: 1; }
     }
     .oc-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 9px; }
@@ -395,9 +411,9 @@
       white-space: nowrap;
     }
     .status-pill::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-    .status-pill.processing { color: #7ea2ff; background: rgba(79,125,255,.12); }
-    .status-pill.done       { color: var(--green); background: rgba(52,211,153,.11); }
-    .status-pill.cancelled  { color: var(--red); background: rgba(244,112,127,.1); }
+    .status-pill.processing { color: #e04a3f; background: rgba(197,53,43,.12); }
+    .status-pill.done       { color: var(--green); background: rgba(154,164,139,.11); }
+    .status-pill.cancelled  { color: #8f8677; background: rgba(143,134,119,.14); }
     button.status-btn { padding: 0; }
     button.status-btn:active .status-pill { transform: scale(1.05); }
 
@@ -420,7 +436,7 @@
       display: grid; place-items: center;
       font-family: var(--font-h);
       font-size: 22px; font-weight: 700; color: #fff;
-      box-shadow: 0 10px 26px rgba(79,125,255,.35);
+      box-shadow: 0 10px 26px rgba(197,53,43,.35);
     }
     .profile-head b { font-family: var(--font-h); font-size: 18px; display: block; }
     .profile-head small { color: var(--faint); font-size: 13px; }
@@ -442,8 +458,8 @@
       width: 38px; height: 38px;
       flex-shrink: 0;
       border-radius: 11px;
-      background: rgba(79,125,255,.1);
-      border: 1px solid rgba(79,125,255,.25);
+      background: rgba(197,53,43,.1);
+      border: 1px solid rgba(197,53,43,.25);
       color: var(--blue);
       display: grid; place-items: center;
     }
@@ -489,7 +505,7 @@
     .sheet {
       position: absolute;
       left: 0; right: 0; bottom: 0;
-      background: #0c1019;
+      background: #16110c;
       border: 1px solid var(--stroke-2);
       border-bottom: none;
       border-radius: 24px 24px 0 0;
@@ -512,7 +528,7 @@
       transition: background .15s;
     }
     .sheet-item:active { background: var(--glass-2); }
-    .sheet-item.active { background: rgba(79,125,255,.1); }
+    .sheet-item.active { background: rgba(197,53,43,.1); }
     .sheet-item b { display: block; font-size: 14.5px; }
     .sheet-item small { color: var(--faint); font-size: 12px; }
     .sheet-item .tick { margin-left: auto; color: var(--blue); opacity: 0; }
@@ -560,7 +576,7 @@
     .field input {
       width: 100%;
       min-height: 50px;
-      background: rgba(255,255,255,.04);
+      background: rgba(236,229,216,.04);
       border: 1.5px solid var(--stroke);
       border-radius: 13px;
       padding: 13px 15px;
@@ -585,7 +601,7 @@
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
       padding: 11px 0;
       font-size: 13.5px;
-      border-bottom: 1px solid rgba(255,255,255,.05);
+      border-bottom: 1px solid rgba(236,229,216,.05);
     }
     .review-row:last-child { border-bottom: none; }
     .review-row span { color: var(--faint); }
@@ -599,8 +615,8 @@
       width: 74px; height: 74px;
       margin: 0 auto 18px;
       border-radius: 50%;
-      background: rgba(52,211,153,.12);
-      border: 1.5px solid rgba(52,211,153,.4);
+      background: rgba(154,164,139,.12);
+      border: 1.5px solid rgba(154,164,139,.4);
       display: grid; place-items: center;
       color: var(--green);
       animation: pop .5s var(--ease);
@@ -615,7 +631,7 @@
       left: 50%; bottom: calc(var(--tabbar-h) + 18px + env(safe-area-inset-bottom));
       transform: translate(-50%, 16px);
       z-index: 95;
-      background: #131826;
+      background: #1c1610;
       border: 1px solid var(--stroke-2);
       border-radius: 13px;
       padding: 11px 18px;
@@ -1150,7 +1166,7 @@
       const py = (v) => h - 3 - ((v - min) / (max - min || 1)) * (h - 6);
       const line = points.map((v, i) => `${px(i).toFixed(1)},${py(v).toFixed(1)}`).join(" ");
       return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
-        <polyline points="${line}" fill="none" stroke="${up ? "#34d399" : "#f4707f"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="${line}" fill="none" stroke="${up ? "#9aa48b" : "#f4707f"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>`;
     }
 

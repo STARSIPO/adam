@@ -2,11 +2,11 @@
   <!-- Иконка приложения Adam: градиентная плитка со стрелками обмена -->
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#4f7dff"/>
-      <stop offset="1" stop-color="#8b5cf6"/>
+      <stop offset="0" stop-color="#e04a3f"/>
+      <stop offset="1" stop-color="#8c231c"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="118" fill="#05070d"/>
+  <rect width="512" height="512" rx="118" fill="#070605"/>
   <rect x="26" y="26" width="460" height="460" rx="100" fill="url(#g)"/>
   <g fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
     <path d="M336 132l72 72-72 72"/>
