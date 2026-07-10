@@ -1,7 +1,7 @@
 /* Adam Mobile — service worker.
    Кеширует оболочку приложения, чтобы demo открывалось офлайн.
    Никаких сетевых данных приложение не использует — все данные mock. */
-const CACHE = "adam-mobile-v2";
+const CACHE = "adam-mobile-v3";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (e) => {
